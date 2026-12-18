@@ -8,7 +8,7 @@ const nm=c=>C[c][0],last=p=>p.s;
 const logo=(c,full)=>BG[c]?`<img class="lg" src="../img/logos/${c}.png" alt="${esc(nm(c))}" width="48" height="48" loading="lazy">`:`<span class="lg t"${full?'':` role="img" aria-label="${esc(nm(c))}"`}>${esc(full?nm(c):ini(nm(c)))}</span>`;
 const photo=p=>F[p.n]?`<img class="ph" src="../img/players/${F[p.n][0]}.jpg" alt="" width="400" height="400">`:`<span class="ph t" aria-hidden="true">${esc(ini(p.n))}</span>`;
 const many=n=>`${n} venture${n>1?'s':''}`;
-const card=p=>`<div class="who">${photo(p)}<div><h3>${esc(p.n)}</h3><p>${esc(club)}${/\d/.test(p.y)?' '+esc(p.y):', '+esc(p.y)}</p></div></div><p class="lead">${esc(p.t)}</p><ul class="deals">${p.d.map(([c,w,u])=>{const x=C[c];return `<li>${logo(c)}<div><b>${x[1]?ext('https://dealroom.app/'+x[1],esc(x[0])):esc(x[0])}</b><small>${esc(w)}. ${ext(u,'Source')}</small></div>${x[2]?`<span class="amt">${usd(x[2])}<small>raised</small></span>`:''}</li>`}).join('')}</ul>${p.o.length?`<p class="also">Also on the page for ${p.o.map(s=>`<a href="../${s}/#${p.id}">${esc(N[s])}</a>`).join(', ')}</p>`:''}`;
+const card=p=>`<div class="who">${photo(p)}<div><h3>${esc(p.n)}</h3><p>${esc(club)}${/\d/.test(p.y)?' '+esc(p.y):', '+esc(p.y)}</p></div></div><p class="lead">${esc(p.t)}</p><ul class="deals">${p.d.map(([c,w,u])=>{const x=C[c];return `<li>${logo(c)}<div><b>${x[1]?ext('https://dealroom.app/'+x[1],esc(x[0])):esc(x[0])}</b>${x[3]?` <span class="ex">Exit: ${x[3]}</span>`:''}<small>${esc(w)}. ${ext(u,'Source')}</small></div>${x[2]?`<span class="amt">${usd(x[2])}<small>raised</small></span>`:''}</li>`}).join('')}</ul>${p.o.length?`<p class="also">Also on the page for ${p.o.map(s=>`<a href="../${s}/#${p.id}">${esc(N[s])}</a>`).join(', ')}</p>`:''}`;
 const small=matchMedia('(max-width:860px)');
 function show(n,pop){sel=n;const p=P.find(p=>p.n===n),h=card(p);
  document.querySelectorAll('.pl').forEach(b=>b.setAttribute('aria-pressed',P[b.dataset.i].n===n));
@@ -23,7 +23,7 @@ P.forEach((p,i)=>{if(!p.at)return;const b=document.createElement('button');b.cla
  b.innerHTML=`<span class="face">${photo(p)}<svg class="kit" viewBox="0 0 80 70" aria-hidden="true"><path d="M27 3 5 15l9 20 9-4v36h34V31l9 4 9-20L53 3c-5 8-21 8-26 0Z"/><text x="40" y="52">${p.d.length}</text></svg></span><span class="nm">${esc(last(p))}</span>`;
  b.setAttribute('aria-label',`${p.n}, ${many(p.d.length)}`);b.onclick=()=>pick(p.n);$('pitch').append(b)});
 const cos=new Set(P.flatMap(p=>p.d.map(d=>d[0]))),now=P.filter(p=>p.now).length;
-$('figs').innerHTML=[[P.length,'players'],...(now?[[now,'at the club now']]:[]),[cos.size,'ventures']].map(([n,l])=>`<div><span class="n">${n}</span>${l}</div>`).join('');
+$('figs').innerHTML=[[P.length,'players'],...(now?[[now,'at the club now']]:[]),[cos.size,'ventures'],...((k=>k?[[k,k==1?'exit':'exits']]:[])([...cos].filter(c=>C[c]&&C[c][3]).length))].map(([n,l])=>`<div><span class="n">${n}</span>${l}</div>`).join('');
 // area of each square is proportional to funding
 const rows=[...cos].filter(k=>C[k][2]>0&&BG[k]).sort((a,b)=>C[b][2]-C[a][2]);
 if(rows.length<2)$('sc').hidden=true;

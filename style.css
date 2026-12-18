@@ -115,3 +115,5 @@ dialog{border-radius:14px}.x{border-bottom:1px solid var(--line);color:var(--lin
 @media(max-width:860px){.col::before{font-family:"Source Sans 3",sans-serif;font-size:18px;font-weight:600;color:var(--mute)}}
 @media(max-width:600px){.top .by,.top .sp,.top .sp~a{display:none}.top .in{justify-content:space-between}.club .badge{height:112px}}
 @media(max-width:520px){.nm{font-size:13px;letter-spacing:-.02em;padding:4px 5px;max-width:100%}}
+
+.ex{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:6px;background:#e3f6ec;color:#0a5c3c;font-size:13px;font-weight:600;white-space:nowrap;vertical-align:1px}
